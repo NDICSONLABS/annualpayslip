@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="AnnualPayslip" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a1b2c3d4-e5f6-7890-1234-567890abcdef">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Title" fontName="DejaVu Serif" fontSize="18" isBold="true"/>
+	<style name="Header" fontName="DejaVu Serif" fontSize="12" isBold="true"/>
+	<style name="Label" fontName="DejaVu Serif" fontSize="10" isBold="true"/>
+	<style name="Value" fontName="DejaVu Serif" fontSize="10"/>
+	<style name="SectionHeader" mode="Opaque" backcolor="#E0E0E0" fontName="DejaVu Serif" fontSize="11" isBold="true"/>
+	<parameter name="REF" class="java.lang.String"/>
+	<parameter name="ECNPS" class="java.lang.String"/>
+	<parameter name="PAYPERIOD" class="java.lang.String"/>
+	<parameter name="VALIDPERIOD" class="java.lang.String"/>
+	<field name="employeeName" class="java.lang.String"/>
+	<field name="cnpsNo" class="java.lang.String"/>
+	<field name="category" class="java.lang.String"/>
+	<field name="totalDaysWorked" class="java.lang.Integer"/>
+	<field name="totalBasicSalary" class="java.lang.String"/>
+	<field name="totalSeniorityBonus" class="java.lang.String"/>
+	<field name="totalRent" class="java.lang.String"/>
+	<field name="totalGrossSalary" class="java.lang.String"/>
+	<field name="totalSocialInsuranceTax" class="java.lang.String"/>
+	<field name="totalPersonalIncomeTax" class="java.lang.String"/>
+	<field name="totalAdditionalCouncilTax" class="java.lang.String"/>
+	<field name="totalLandBankTax" class="java.lang.String"/>
+	<field name="totalCrtvTax" class="java.lang.String"/>
+	<field name="totalLocalDevelopmentTax" class="java.lang.String"/>
+	<field name="totalTaxDeductions" class="java.lang.String"/>
+	<field name="annualNetSalary" class="java.lang.String"/>
+	<detail>
+		<band height="600" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="0" y="0" width="555" height="30" uuid="11111111-2222-3333-4444-555555555555"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[ANNUAL PAYSLIP & TAX SUMMARY]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Label" x="0" y="40" width="80" height="15" uuid="2a2a2a2a-2a2a-2a2a-2a2a-2a2a2a2a2a2a"/>
+				<text><![CDATA[Reference No:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="80" y="40" width="200" height="15" uuid="3b3b3b3b-3b3b-3b3b-3b3b-3b3b3b3b3b3b"/>
+				<textFieldExpression><![CDATA[$P{REF}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="300" y="40" width="80" height="15" uuid="4c4c4c4c-4c4c-4c4c-4c4c-4c4c4c4c4c4c"/>
+				<text><![CDATA[Pay Period:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="380" y="40" width="175" height="15" uuid="5d5d5d5d-5d5d-5d5d-5d5d-5d5d5d5d5d5d"/>
+				<textFieldExpression><![CDATA[$P{PAYPERIOD}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="SectionHeader" x="0" y="70" width="555" height="20" uuid="6e6e6e6e-6e6e-6e6e-6e6e-6e6e6e6e6e6e"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[EMPLOYEE INFORMATION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Label" x="10" y="100" width="100" height="15" uuid="7f7f7f7f-7f7f-7f7f-7f7f-7f7f7f7f7f7f"/>
+				<text><![CDATA[Employee Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="110" y="100" width="200" height="15" uuid="8a8a8a8a-8a8a-8a8a-8a8a-8a8a8a8a8a8a"/>
+				<textFieldExpression><![CDATA[$F{employeeName}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="10" y="120" width="100" height="15" uuid="9b9b9b9b-9b9b-9b9b-9b9b-9b9b9b9b9b9b"/>
+				<text><![CDATA[CNPS Number:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="110" y="120" width="200" height="15" uuid="0c0c0c0c-0c0c-0c0c-0c0c-0c0c0c0c0c0c"/>
+				<textFieldExpression><![CDATA[$F{cnpsNo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="320" y="100" width="100" height="15" uuid="1d1d1d1d-1d1d-1d1d-1d1d-1d1d1d1d1d1d"/>
+				<text><![CDATA[Category:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="420" y="100" width="120" height="15" uuid="2e2e2e2e-2e2e-2e2e-2e2e-2e2e2e2e2e2e"/>
+				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="320" y="120" width="100" height="15" uuid="3f3f3f3f-3f3f-3f3f-3f3f-3f3f3f3f3f3f"/>
+				<text><![CDATA[Days Worked:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="420" y="120" width="120" height="15" uuid="4a4a4a4a-4a4a-4a4a-4a4a-4a4a4a4a4a4a"/>
+				<textFieldExpression><![CDATA[$F{totalDaysWorked}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="SectionHeader" x="0" y="150" width="270" height="20" uuid="5b5b5b5b-5b5b-5b5b-5b5b-5b5b5b5b5b5b"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ANNUAL EARNINGS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Label" x="10" y="180" width="120" height="15" uuid="6c6c6c6c-6c6c-6c6c-6c6c-6c6c6c6c6c6c"/>
+				<text><![CDATA[Basic Salary:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="130" y="180" width="130" height="15" uuid="7d7d7d7d-7d7d-7d7d-7d7d-7d7d7d7d7d7d"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalBasicSalary}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="10" y="200" width="120" height="15" uuid="8e8e8e8e-8e8e-8e8e-8e8e-8e8e8e8e8e8e"/>
+				<text><![CDATA[Seniority Bonus:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="130" y="200" width="130" height="15" uuid="9f9f9f9f-9f9f-9f9f-9f9f-9f9f9f9f9f9f"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalSeniorityBonus}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="10" y="220" width="120" height="15" uuid="0a0a0a0a-0a0a-0a0a-0a0a-0a0a0a0a0a0a"/>
+				<text><![CDATA[Rent Allowance:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="130" y="220" width="130" height="15" uuid="1b1b1b1b-1b1b-1b1b-1b1b-1b1b1b1b1b1b"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalRent}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Header" x="10" y="250" width="120" height="15" uuid="2c2c2c2c-2c2c-2c2c-2c2c-2c2c2c2c2c2c"/>
+				<text><![CDATA[GROSS SALARY:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Header" x="130" y="250" width="130" height="15" uuid="3d3d3d3d-3d3d-3d3d-3d3d-3d3d3d3d3d3d"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalGrossSalary}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="SectionHeader" x="285" y="150" width="270" height="20" uuid="4e4e4e4e-4e4e-4e4e-4e4e-4e4e4e4e4e4e"/>
+				<box leftPadding="5">
+					<topPen lineWidth="0.5"/>
+					<bottomPen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ANNUAL TAX & DEDUCTIONS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Label" x="295" y="180" width="120" height="15" uuid="5f5f5f5f-5f5f-5f5f-5f5f-5f5f5f5f5f5f"/>
+				<text><![CDATA[Social Insurance:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="180" width="130" height="15" uuid="6a6a6a6a-6a6a-6a6a-6a6a-6a6a6a6a6a6a"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalSocialInsuranceTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="295" y="200" width="120" height="15" uuid="7b7b7b7b-7b7b-7b7b-7b7b-7b7b7b7b7b7b"/>
+				<text><![CDATA[Personal Income Tax:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="200" width="130" height="15" uuid="8c8c8c8c-8c8c-8c8c-8c8c-8c8c8c8c8c8c"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalPersonalIncomeTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="295" y="220" width="120" height="15" uuid="9d9d9d9d-9d9d-9d9d-9d9d-9d9d9d9d9d9d"/>
+				<text><![CDATA[Add. Council Tax:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="220" width="130" height="15" uuid="0e0e0e0e-0e0e-0e0e-0e0e-0e0e0e0e0e0e"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalAdditionalCouncilTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="295" y="240" width="120" height="15" uuid="1a1a1a1a-1a1a-1a1a-1a1a-1a1a1a1a1a1a"/>
+				<text><![CDATA[CRTV Tax:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="240" width="130" height="15" uuid="2b2b2b2b-2b2b-2b2b-2b2b-2b2b2b2b2b2b"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalCrtvTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="295" y="260" width="120" height="15" uuid="3c3c3c3c-3c3c-3c3c-3c3c-3c3c3c3c3c3c"/>
+				<text><![CDATA[Land Bank Tax:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="260" width="130" height="15" uuid="4d4d4d4d-4d4d-4d4d-4d4d-4d4d4d4d4d4d"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalLandBankTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Label" x="295" y="280" width="120" height="15" uuid="5e5e5e5e-5e5e-5e5e-5e5e-5e5e5e5e5e5e"/>
+				<text><![CDATA[Local Dev. Tax:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Value" x="415" y="280" width="130" height="15" uuid="6f6f6f6f-6f6f-6f6f-6f6f-6f6f6f6f6f6f"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalLocalDevelopmentTax}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Header" x="295" y="310" width="120" height="15" uuid="7a7a7a7a-7a7a-7a7a-7a7a-7a7a7a7a7a7a"/>
+				<text><![CDATA[TOTAL DEDUCTIONS:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Header" x="415" y="310" width="130" height="15" forecolor="#FF0000" uuid="8b8b8b8b-8b8b-8b8b-8b8b-8b8b8b8b8b8b"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA[$F{totalTaxDeductions}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="350" width="555" height="1" uuid="9c9c9c9c-9c9c-9c9c-9c9c-9c9c9c9c9c9c"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Title" x="10" y="360" width="250" height="30" uuid="0d0d0d0d-0d0d-0d0d-0d0d-0d0d0d0d0d0d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ANNUAL NET SALARY:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Title" x="260" y="360" width="285" height="30" uuid="1e1e1e1e-1e1e-1e1e-1e1e-1e1e1e1e1e1e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{annualNetSalary}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="400" width="555" height="1" uuid="2f2f2f2f-2f2f-2f2f-2f2f-2f2f2f2f2f2f"/>
+				<graphicElement>
+					<pen lineWidth="2.0" lineStyle="Solid"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Label" x="10" y="450" width="150" height="15" uuid="3a3a3a3a-3a3a-3a3a-3a3a-3a3a3a3a3a3a"/>
+				<text><![CDATA[Employer Signature / Stamp:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="10" y="490" width="200" height="1" uuid="4b4b4b4b-4b4b-4b4b-4b4b-4b4b4b4b4b4b"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Label" x="350" y="450" width="150" height="15" uuid="5c5c5c5c-5c5c-5c5c-5c5c-5c5c5c5c5c5c"/>
+				<text><![CDATA[Employee Signature:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="350" y="490" width="195" height="1" uuid="6d6d6d6d-6d6d-6d6d-6d6d-6d6d6d6d6d6d"/>
+				<graphicElement>
+					<pen lineStyle="Dashed"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
