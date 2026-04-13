@@ -5,6 +5,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.Optional;
 
+import cm.ndicsonlabs.base.ui.MainLayout;
 import cm.ndicsonlabs.base.ui.ViewToolbar;
 import cm.ndicsonlabs.examplefeature.Task;
 import cm.ndicsonlabs.examplefeature.TaskService;
@@ -25,9 +26,9 @@ import com.vaadin.flow.router.Route;
 
 import static com.vaadin.flow.spring.data.VaadinSpringDataHelpers.toSpringPageRequest;
 
-@Route("")
+@Route(value = "task", layout = MainLayout.class)
 @PageTitle("Task List")
-@Menu(order = 0, icon = "vaadin:clipboard-check", title = "Task List")
+@Menu(order = 5, icon = "vaadin:clipboard-check", title = "Task List")
 class TaskListView extends VerticalLayout {
 
     private final TaskService taskService;
