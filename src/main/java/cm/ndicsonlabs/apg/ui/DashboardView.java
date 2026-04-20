@@ -10,14 +10,18 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.spring.security.AuthenticationContext;
+import jakarta.annotation.security.PermitAll;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
+@PermitAll
 @Route(value = "", layout = MainLayout.class) // Maps to Root
 @PageTitle("Dashboard | APG")
 @Menu(order = 0, title = "Dashboard Summary")
 public class DashboardView extends VerticalLayout {
+
 
     @Autowired
     public DashboardView(EmployeeRepository employeeRepository) {
@@ -40,6 +44,7 @@ public class DashboardView extends VerticalLayout {
         metricsLayout.add(createCard("Latest Data Year", yearsTracked > 0 ? availableYears.get(0) : "N/A"));
 
         add(title, metricsLayout);
+
     }
 
     private VerticalLayout createCard(String label, String value) {

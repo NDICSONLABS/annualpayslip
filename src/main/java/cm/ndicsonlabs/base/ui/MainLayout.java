@@ -3,6 +3,7 @@ package cm.ndicsonlabs.base.ui;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.applayout.DrawerToggle;
+import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.H1;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.icon.Icon;
@@ -15,22 +16,30 @@ import com.vaadin.flow.component.sidenav.SideNav;
 import com.vaadin.flow.component.sidenav.SideNavItem;
 import com.vaadin.flow.dom.Style;
 import com.vaadin.flow.router.Layout;
+import com.vaadin.flow.server.auth.AnonymousAllowed;
 import com.vaadin.flow.server.menu.MenuConfiguration;
 import com.vaadin.flow.server.menu.MenuEntry;
+import com.vaadin.flow.spring.security.AuthenticationContext;
+import jakarta.annotation.security.PermitAll;
 
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
 @Layout
+@PermitAll
 public final class MainLayout extends AppLayout {
 
     private static final Map<String, VaadinIcon> DEFAULT_ICON_MAP = createDefaultIconMap();
+    private final AuthenticationContext authenticationContext;
 
-    public MainLayout() {
+    public MainLayout(AuthenticationContext authenticationContext) {
+        this.authenticationContext = authenticationContext;
+
         setPrimarySection(Section.DRAWER);
         addToNavbar(createNavbar());
         addToDrawer(createDrawer());
+        getStyle().set("padding", "var(--vaadin-gap-s)");
     }
 
     private static VaadinIcon guessIconForTitle(String title) {
@@ -79,7 +88,7 @@ public final class MainLayout extends AppLayout {
         appLogo.setSize("28px");
         appLogo.setColor("green");
 
-        H1 title = new H1("APG Enterprise");
+        H1 title = new H1("APG Application");
         title.getStyle().set("font-size", "var(--lumo-font-size-l)").set("margin", "0");
 
         HorizontalLayout header = new HorizontalLayout(new DrawerToggle(), appLogo, title);
@@ -100,7 +109,7 @@ public final class MainLayout extends AppLayout {
         bigLogo.setSize("48px");
         bigLogo.setColor("green");
 
-        var appName = new Span("My Application");
+        var appName = new Span("Annual Payslip Generator");
         appName.getStyle().setFontWeight(Style.FontWeight.BOLD);
 
         VerticalLayout brand = new VerticalLayout(bigLogo, appName);
@@ -109,12 +118,24 @@ public final class MainLayout extends AppLayout {
         brand.setSpacing(false);
 
         SideNav sideNav = new SideNav();
+        sideNav.getStyle().set("margin", "var(--vaadin-gap-s)");
+
         MenuConfiguration.getMenuEntries().forEach(entry -> sideNav.addItem(createSideNavItem(entry)));
 
         Scroller scroller = new Scroller(sideNav);
         scroller.setSizeFull();
 
-        container.add(brand, scroller);
+        HorizontalLayout logoutLayout = new HorizontalLayout();
+        logoutLayout.setAlignItems(FlexComponent.Alignment.CENTER);
+        logoutLayout.getStyle().set("margin", "var(--vaadin-gap-s)");
+
+        Button logOutBtn = new Button("Log Out", VaadinIcon.SIGN_OUT.create(), buttonClickEvent -> {
+            authenticationContext.logout();
+        });
+
+        logoutLayout.add(logOutBtn);
+
+        container.add(brand, scroller, logoutLayout);
         container.expand(scroller);
         return container;
     }

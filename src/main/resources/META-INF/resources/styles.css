@@ -1,1 +1,131 @@
 /* Add your styles here */
+/* Scoped CSS - ONLY affects the login form with id="loginform" */
+/* Add this to your Vaadin theme or <style> block. It will NOT touch any other part of the app. */
+
+#loginform {
+    width: 100% !important;
+    max-width: 380px !important;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    margin: 10px auto;
+    /* If you want the light page background around the card, apply it to the parent container that holds #loginform (or body/html) */
+}
+
+/* Blue header with "APG Application Portal" + second line */
+#loginform h1 {
+    border-radius: 10px;
+    margin: 80px 0 0 0;
+    background-color: #1e88e5;
+    color: #ffffff;
+    padding: 15px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.5px;
+}
+
+#loginform h1::after {
+    content: "Annual Payslip Generator Application";
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.9;
+    margin-top: 8px;
+    letter-spacing: normal;
+}
+
+/* vaadin-login-form container */
+#loginform vaadin-login-form {
+    background-color: #ffffff;
+    padding: 0 28px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* "Log in" heading inside the form */
+#loginform vaadin-login-form::part(title),
+#loginform vaadin-login-form h2,
+#loginform vaadin-login-form [part="title"] {
+    font-size: 24px;
+    font-weight: 700;
+    color: #26334a;
+    text-align: left;
+    margin: 0 0 28px 0;
+    padding: 0;
+}
+
+/* Username & Password fields (light gray, rounded, no border) */
+#loginform vaadin-text-field,
+#loginform vaadin-password-field {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#loginform vaadin-text-field::part(label),
+#loginform vaadin-password-field::part(label) {
+    color: #666666;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+#loginform vaadin-text-field::part(input),
+#loginform vaadin-password-field::part(input) {
+    background-color: #f1f3f5 !important;
+    border-radius: 10px !important;
+    border: none !important;
+    height: 52px !important;
+    padding: 0 18px !important;
+    font-size: 16px !important;
+    box-shadow: none !important;
+    color: #26334a;
+}
+
+/* Log in button */
+#loginform vaadin-button[slot="submit"] {
+    background-color: #1e88e5 !important;
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 700;
+    height: 52px;
+    border-radius: 10px;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+}
+
+#loginform vaadin-button[slot="submit"]::part(label) {
+    color: #ffffff;
+}
+
+/* Forgot password link */
+#loginform vaadin-button[slot="forgot-password"] {
+    background: transparent !important;
+    color: #1e88e5 !important;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: none;
+    width: 100%;
+    text-align: center;
+    margin-top: 16px;
+    padding: 8px 0;
+    margin-bottom: 12px;
+}
+
+#loginform vaadin-button[slot="forgot-password"]::part(label) {
+    color: #1e88e5;
+}
+
+/* Eye icon in password field */
+#loginform vaadin-password-field-button {
+    color: #666666;
+}
+
+/* Cleanup default Vaadin styles inside #loginform */
+#loginform vaadin-login-form form {
+    margin: 0;
+}
+

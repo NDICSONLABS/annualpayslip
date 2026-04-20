@@ -58,7 +58,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Integer> {
     JOIN income_information i ON e.serial_number = i.serial_number
     JOIN tax_information t ON e.serial_number = t.serial_number AND i.period = t.period
     WHERE SUBSTRING(i.period, 7, 4) = :targetYear AND e.serial_number = :serialNumber
-    GROUP BY e.serial_number, e.name
+    GROUP BY serialNumber, name, year, category, cnpsNo;
     """, nativeQuery = true)
     List<AnnualPayslipSummary> getSingleAnnualPayslipSummary(
             @org.springframework.data.repository.query.Param("targetYear") String targetYear,

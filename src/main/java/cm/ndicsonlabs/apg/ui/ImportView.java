@@ -12,6 +12,7 @@ import com.vaadin.flow.component.upload.receivers.MultiFileMemoryBuffer;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import jakarta.annotation.security.RolesAllowed;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.InputStream;
@@ -19,6 +20,7 @@ import java.io.InputStream;
 @Route(value = "import", layout = MainLayout.class)
 @PageTitle("Import Data | APG")
 @Menu(order = 3, title = "Import Payroll Data")
+@RolesAllowed({"ADMIN",}) // Add this line!
 public class ImportView extends VerticalLayout {
 
     @Autowired

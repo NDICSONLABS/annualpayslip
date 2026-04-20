@@ -13,11 +13,13 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
+import jakarta.annotation.security.RolesAllowed;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Route(value = "settings", layout = MainLayout.class)
 @PageTitle("Settings | APG")
 @Menu(order = 2, title = "Company Settings")
+@RolesAllowed("ADMIN")
 public class SettingsView extends VerticalLayout {
 
     private final CompanySettingsRepository repository;

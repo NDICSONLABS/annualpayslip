@@ -17,14 +17,16 @@ public final class ViewToolbar extends Composite<HorizontalLayout> {
         layout.setWidthFull();
         layout.getStyle().setBorderBottom("1px solid var(--vaadin-border-color-secondary)");
 
-        var drawerToggle = new DrawerToggle();
+//        var drawerToggle = new DrawerToggle();
 
         var title = new H1(viewTitle);
 
-        var toggleAndTitle = new HorizontalLayout(drawerToggle, title);
-        toggleAndTitle.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.CENTER);
-        layout.add(toggleAndTitle);
-        layout.setFlexGrow(1, toggleAndTitle);
+//        var toggleAndTitle = new HorizontalLayout(drawerToggle, title);
+//        toggleAndTitle.setDefaultVerticalComponentAlignment(FlexComponent.Alignment.CENTER);
+        layout.add(title);
+        layout.setFlexGrow(1, title);
+//        layout.add(toggleAndTitle);
+//        layout.setFlexGrow(1, toggleAndTitle);
 
         if (components.length > 0) {
             var actions = new HorizontalLayout(components);
