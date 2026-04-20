@@ -75,7 +75,6 @@ public class EmployeeCrudView extends VerticalLayout {
 
         // Make serialNumber read-only when editing (it is the primary key)
         // The library allows per-field customization via the form factory
-//        formFactory.setReadOnly("serialNumber", true);   // works on UPDATE
 
         // Optional: make serialNumber required on ADD
         formFactory.setFieldProvider("serialNumber", field -> {
