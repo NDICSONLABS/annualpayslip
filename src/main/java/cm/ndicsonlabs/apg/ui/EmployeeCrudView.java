@@ -13,6 +13,7 @@ import com.vaadin.flow.router.Menu;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import jakarta.annotation.security.PermitAll;
+import jakarta.annotation.security.RolesAllowed;
 import org.vaadin.crudui.crud.CrudOperation;
 import org.vaadin.crudui.crud.impl.GridCrud;
 import org.vaadin.crudui.form.CrudFormFactory;
@@ -23,7 +24,8 @@ import org.vaadin.crudui.form.CrudFormFactory;
 @Route(value = "employees", layout = MainLayout.class)
 @PageTitle("Manage Employees | APG")
 @Menu(order = 2, title = "Manage Employees")   // Appears in your sidebar menu
-@PermitAll                                            // Change to @RolesAllowed("ADMIN") if you want admin-only access
+@RolesAllowed({"ADMIN","STAFF"})
+// Change to @RolesAllowed("ADMIN") if you want admin-only access
 public class EmployeeCrudView extends VerticalLayout {
 
     public EmployeeCrudView(EmployeeService employeeService) {

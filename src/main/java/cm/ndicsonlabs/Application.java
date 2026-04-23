@@ -1,11 +1,13 @@
 package cm.ndicsonlabs;
 
+import ch.vorburger.mariadb4j.springframework.MariaDB4jSpringService;
 import com.vaadin.flow.theme.aura.Aura;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.vaadin.flow.component.dependency.StyleSheet;
 import com.vaadin.flow.component.page.AppShellConfigurator;
+import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
 @StyleSheet(Aura.STYLESHEET)

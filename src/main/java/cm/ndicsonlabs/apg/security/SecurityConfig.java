@@ -123,8 +123,9 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> {
                     auth.requestMatchers(HttpMethod.GET, "/styles.css").permitAll();
+                    auth.requestMatchers(HttpMethod.GET, "/**/*.css").permitAll();
                     auth.requestMatchers(HttpMethod.GET, "/images/*.png").permitAll();
-                    auth.requestMatchers(HttpMethod.GET, "/images/*.pdf").permitAll();
+                    auth.requestMatchers(HttpMethod.GET, "/**/*.pdf").permitAll();
                 });
 
         http.with(VaadinSecurityConfigurer.vaadin(), configurer -> configurer.loginView(LoginView.class));
