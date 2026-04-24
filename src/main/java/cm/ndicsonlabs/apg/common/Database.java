@@ -3,16 +3,9 @@ package cm.ndicsonlabs.apg.common;
 import ch.vorburger.exec.ManagedProcessException;
 import ch.vorburger.mariadb4j.DB;
 import ch.vorburger.mariadb4j.DBConfiguration;
-import ch.vorburger.mariadb4j.DBConfigurationBuilder;
-import ch.vorburger.mariadb4j.Util;
-
-import java.io.File;
 
 
 public class Database extends DB {
-    private File baseDir;
-    private File tmpDir;
-    private File libDir;
 
     protected Database(DBConfiguration config) {
         super(config);
@@ -27,6 +20,11 @@ public class Database extends DB {
         db.prepareDirectories();
         db.unpackEmbeddedDb();
         db.install();
+        try {
+            Thread.sleep(25000);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return db;
     }
 }

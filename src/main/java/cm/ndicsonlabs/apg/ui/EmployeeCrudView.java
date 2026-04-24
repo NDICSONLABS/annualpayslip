@@ -37,7 +37,7 @@ public class EmployeeCrudView extends VerticalLayout {
         add(title);
 
         // ====================== CRUD UI (using the requested library) ======================
-        // GridCrud is the recommended component from https://github.com/alejandro-du/crudui
+        // GridCrud is the recommended components from https://github.com/alejandro-du/crudui
         GridCrud<Employee> crud = new GridCrud<>(Employee.class);
 
         // Optional: nicer layout (you can use HorizontalSplitCrudLayout, VerticalSplitCrudLayout, etc.)
@@ -92,7 +92,7 @@ public class EmployeeCrudView extends VerticalLayout {
         crud.getGrid().getColumnByKey("category").setHeader("Category").setFlexGrow(1);
         crud.getGrid().getColumnByKey("cnps").setHeader("CNPS").setFlexGrow(1);
 
-        // Make the whole CRUD component fill the remaining space
+        // Make the whole CRUD components fill the remaining space
         crud.setSizeFull();
 
         add(crud);

@@ -1,10 +1,16 @@
 /target/
+/db/
+/jcef-bundle/
+.mvn/
 .idea/
 .vscode/
+.gitignore
 .settings
 .project
 .classpath
 
+mvnw
+*.zip
 *.iml
 .DS_Store
 

@@ -2,9 +2,12 @@ package cm.ndicsonlabs.apg.common;
 
 import ch.vorburger.mariadb4j.DBConfiguration;
 import ch.vorburger.mariadb4j.DBConfigurationBuilder;
+import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.DisposableBean;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationListener;
 import org.springframework.context.SmartLifecycle;
+import org.springframework.context.event.ContextClosedEvent;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.datasource.init.ScriptUtils;
 import org.springframework.stereotype.Component;
@@ -15,8 +18,7 @@ import java.sql.*;
 import java.util.Locale;
 
 @Component
-public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
-
+public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean, ApplicationListener<ContextClosedEvent> {
     private Database db;
     private final DBConfiguration config;
     private final String jdbcUrl;
@@ -52,6 +54,7 @@ public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
                 .setBaseDir(baseDir)// + File.separator + "work");
                 .addArg("--user=root"); // Security & Args
         this.config = builder.build();
+
 //        this.db = DB.newEmbeddedDB(config);
 
         if ( this.db != null || !new File(dataDir).exists() && !new File(baseDir).exists()) {
@@ -60,12 +63,15 @@ public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
             db = Database.newDatabaseInstance(config);
 
         }
-//        db.start();
-
 
         this.jdbcUrl = dbUrl;
 
-//        this.jdbcUrl = String.format("jdbc:mariadb://localhost:%d/%s?useSSL=false", port, schema);
+        // Register shutdown hook to be extra-safe
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try { stop(); } catch (Exception ignored) {}
+            // fallback: kill any lingering descendants if needed
+            killDescendantProcesses();
+        }, "embedded-mariadb-shutdown"));
     }
 
     @Override
@@ -198,13 +204,15 @@ public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
         if (!running) return;
         try {
             // only stop embedded instance if we actually started it
-//            if (db.isRunning()) {
-                db.stop();
-//            }
+            if (db != null) {
+                db.stop();                     // preferred graceful stop
+            }
         } catch (Exception ignored) {
         } finally {
             running = false;
         }
+        // fallback to force-kill any OS processes we started
+        killDescendantProcesses();
     }
 
     @Override
@@ -219,8 +227,11 @@ public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
     @Override
     public void stop(Runnable callback) { stop(); callback.run(); }
 
+    @PreDestroy
     @Override
-    public void destroy() throws Exception { stop(); }
+    public void destroy() throws Exception {
+        stop();
+    }
 
     public String getJdbcUrl() { return jdbcUrl; }
 
@@ -229,4 +240,33 @@ public class EmbeddedMariaDBManager implements SmartLifecycle, DisposableBean {
     public String getPassword() { return exposedPassword; }
 
     public int getPort() { return config.getPort(); }
+
+    @Override
+    public void onApplicationEvent(ContextClosedEvent event) {
+        stop();
+    }
+    // Example: force-kill descendants of current JVM (use with caution).
+    private void killDescendantProcesses() {
+        try {
+            ProcessHandle current = ProcessHandle.current();
+            current.descendants().forEach(ph -> {
+                try {
+                    if (ph.isAlive()) {
+                        ph.destroy(); // try graceful
+                        if (ph.isAlive()) {
+                            ph.destroyForcibly();
+                        }
+                    }
+                } catch (Throwable ignore) {}
+            });
+        } catch (Throwable ignore) {}
+    }
+
+    public Database getDb() {
+        return db;
+    }
+
+    public String getSchema() {
+        return schema;
+    }
 }
