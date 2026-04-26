@@ -9,7 +9,7 @@
 .project
 .classpath
 
-mvnw
+mvnw.*
 *.zip
 *.iml
 .DS_Store
